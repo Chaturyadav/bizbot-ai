@@ -1,0 +1,30 @@
+# Virtual Environment
+.venv/
+venv/
+env/
+ENV/
+
+# Environment Secrets
+.env
+
+# Databases (SQLite)
+*.db
+*.sqlite3
+test_bizbot.db
+
+# Python cache & compiled files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# IDE Settings
+.vscode/
+.idea/
+
+# Operating System Files
+Thumbs.db
+.DS_Store
+
+# Logs
+*.log
