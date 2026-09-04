@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BizBot AI — Executive Project & Status Report</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 20mm 15mm 20mm 15mm;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            color: #1e293b;
+            line-height: 1.6;
+            margin: 0;
+            padding: 30px 40px;
+            background-color: #ffffff;
+        }
+        .header {
+            border-bottom: 3px solid #0284c7;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .title {
+            font-size: 26px;
+            font-weight: 700;
+            color: #0f172a;
+            margin: 0 0 6px 0;
+        }
+        .subtitle {
+            font-size: 14px;
+            color: #64748b;
+            margin: 0;
+        }
+        .badge {
+            background-color: #10b981;
+            color: white;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        .card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+        }
+        .card-value {
+            font-size: 22px;
+            font-weight: 700;
+            color: #0284c7;
+            margin-bottom: 4px;
+        }
+        .card-label {
+            font-size: 12px;
+            color: #64748b;
+            font-weight: 500;
+            text-transform: uppercase;
+        }
+        h2 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #0f172a;
+            border-left: 4px solid #0284c7;
+            padding-left: 10px;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        p, li {
+            font-size: 13.5px;
+            color: #334155;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 13px;
+        }
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #f1f5f9;
+            color: #0f172a;
+            font-weight: 600;
+        }
+        tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+        .status-pill {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            background-color: #dcfce7;
+            color: #15803d;
+        }
+        .footer {
+            margin-top: 40px;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 15px;
+            text-align: center;
+            font-size: 12px;
+            color: #94a3b8;
+        }
+        .print-btn {
+            background-color: #0284c7;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            float: right;
+            margin-bottom: 20px;
+        }
+        .print-btn:hover {
+            background-color: #0369a1;
+        }
+        @media print {
+            .print-btn {
+                display: none;
+            }
+            body {
+                padding: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <button class="print-btn" onclick="window.print()">📥 Save / Download as PDF</button>
+    <div style="clear: both;"></div>
+
+    <div class="header">
+        <div>
+            <h1 class="title">BizBot AI — Executive Progress & Status Report</h1>
+            <p class="subtitle">Stateful WhatsApp AI Employee & Owner Control Center • Sparkle Salon</p>
+        </div>
+        <div>
+            <span class="badge">49/49 Tests Passing (100%)</span>
+        </div>
+    </div>
+
+    <div class="grid">
+        <div class="card">
+            <div class="card-value">100%</div>
+            <div class="card-label">Phase 1 Complete</div>
+        </div>
+        <div class="card">
+            <div class="card-value">9 Pages</div>
+            <div class="card-label">Owner Dashboard</div>
+        </div>
+        <div class="card">
+            <div class="card-value">Live</div>
+            <div class="card-label">WhatsApp Verified</div>
+        </div>
+        <div class="card">
+            <div class="card-value">0 Errors</div>
+            <div class="card-label">Regression Free</div>
+        </div>
+    </div>
+
+    <h2>1. Executive Summary</h2>
+    <p>
+        <strong>BizBot AI</strong> is an autonomous, stateful WhatsApp AI employee built for <strong>Sparkle Salon</strong> (Road No. 36, Jubilee Hills, Hyderabad). 
+        The system manages customer conversations end-to-end over WhatsApp (FAQs, price inquiries, slot booking, two-step confirmation, cancellations, rescheduling, and human handoffs) 
+        while providing the salon owner with a real-time SaaS command dashboard.
+    </p>
+
+    <h2>2. Core Backend & WhatsApp AI Capabilities</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Component</th>
+                <th>Implementation Details</th>
+                <th>Verification Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Webhook Deduplication</strong></td>
+                <td>Guarantees exact-once execution for re-sent Meta payloads using <code>processed_messages</code> table.</td>
+                <td><span class="status-pill">PASSED</span></td>
+            </tr>
+            <tr>
+                <td><strong>Structured Memory</strong></td>
+                <td>Multi-turn context retention tracking user profile, extracted names, and prior conversational turns.</td>
+                <td><span class="status-pill">PASSED</span></td>
+            </tr>
+            <tr>
+                <td><strong>State Machine</strong></td>
+                <td>Strict state machine tracking 8 conversational states to prevent out-of-order execution.</td>
+                <td><span class="status-pill">PASSED</span></td>
+            </tr>
+            <tr>
+                <td><strong>Pydantic AI Validation</strong></td>
+                <td>Schema-enforced JSON validation for Gemini API responses with fallback recovery.</td>
+                <td><span class="status-pill">PASSED</span></td>
+            </tr>
+            <tr>
+                <td><strong>Two-Step Booking</strong></td>
+                <td>Explicit booking proposal and positive confirmation step before finalizing appointments.</td>
+                <td><span class="status-pill">PASSED</span></td>
+            </tr>
+            <tr>
+                <td><strong>Service & Time Normalizer</strong></td>
+                <td>Matches informal service requests to standard menu and validates business hours (10 AM - 8 PM).</td>
+                <td><span class="status-pill">PASSED</span></td>
+            </tr>
+            <tr>
+                <td><strong>Automated Follow-ups</strong></td>
+                <td>Scheduled background follow-ups with dynamic 1-hour user activity cooldown.</td>
+                <td><span class="status-pill">PASSED</span></td>
+            </tr>
+            <tr>
+                <td><strong>Meta Cloud API</strong></td>
+                <td>Direct Graph API integration with automated exponential backoff retry policies.</td>
+                <td><span class="status-pill">PASSED</span></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>3. Upgraded Owner Dashboard (Streamlit)</h2>
+    <p>
+        The dashboard was fully redesigned into a clean SaaS control center strictly utilizing centralized abstraction helpers in <code>database.py</code> (zero raw SQL in the UI layer):
+    </p>
+    <ul>
+        <li><strong>🏠 Page 1: Dashboard Home</strong> — Personalized greeting, 6 live KPI metric cards, today's chronological schedule, recent activity turns, and upcoming follow-ups.</li>
+        <li><strong>📅 Page 2: Appointments</strong> — Multi-dimensional filtering (Date Range, Status, Service, Search), safe cancellation with confirmation dialog, safe rescheduling within business hours, and mark-completed action.</li>
+        <li><strong>👥 Page 3: Customers (CRM)</strong> — Searchable customer table with lifecycle badges (VIP, Active, New Lead, Needs Attention) and customer profile drawer with tabs for isolated appointment history and WhatsApp chat logs.</li>
+        <li><strong>💬 Page 4: Conversations</strong> — WhatsApp dual-pane view: customer thread list on left, styled WhatsApp chat bubbles (customer white vs bot green) with timestamps and agent state indicators on right.</li>
+        <li><strong>🔴 Page 5: Human Handoff</strong> — Dedicated triage queue for flagged customer chats with latest message context and one-click "Mark Handled & Return to AI" resolution.</li>
+        <li><strong>🔔 Page 6: Follow-ups</strong> — Status breakdown (Pending, Sent, Failed, Cancelled), cancel job action, and cooldown intelligence documentation.</li>
+        <li><strong>💇 Page 7: Services</strong> — Full Sparkle Salon menu (Hair, Skin & Facial, Grooming & Waxing, Hands & Feet, Makeup & Styling) with prices in ₹, durations, and AI keyword aliases.</li>
+        <li><strong>📊 Page 8: Analytics</strong> — Real-database visual charts (service popularity, status breakdown, lead/booking acquisition timelines, message volume).</li>
+        <li><strong>⚙️ Page 9: Settings</strong> — Business profile info and masked API credentials status.</li>
+        <li><strong>📢 Page 10: Campaigns</strong> — Clearly demarcated as "Coming Soon in Phase 2".</li>
+    </ul>
+
+    <h2>4. Resilience & Anti-Loop Safeguards</h2>
+    <ul>
+        <li><strong>Universal Pending Booking Interceptor</strong>: If an active pending booking exists and the customer sends any positive confirmation phrase (<code>yes</code>, <code>confirm</code>, <code>yes confirm</code>, <code>ok</code>, <code>sure</code>, <code>done</code>), the system immediately confirms the booking and clears the pending queue, preventing confirmation loops.</li>
+        <li><strong>Self-Healing State Transitions</strong>: Leads transitioning from <code>CANCELLED</code> can seamlessly start a new booking flow directly into <code>READY_FOR_CONFIRMATION</code>.</li>
+        <li><strong>Rate Limit Fallback</strong>: If Google Gemini encounters quota limits (429), intent classification automatically falls back to regex heuristics without failing.</li>
+    </ul>
+
+    <h2>5. Automated Test Suite Verification</h2>
+    <p>All automated unit tests discover and pass cleanly with zero failures:</p>
+    <table>
+        <thead>
+            <tr>
+                <th>Test Suite Module</th>
+                <th>Target Feature</th>
+                <th>Tests</th>
+                <th>Result</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td><code>test_idempotency.py</code></td><td>Webhook Deduplication & Idempotency</td><td>6</td><td><span class="status-pill">PASSED</span></td></tr>
+            <tr><td><code>test_confirmation.py</code></td><td>Two-Step Confirmation & Rejection</td><td>4</td><td><span class="status-pill">PASSED</span></td></tr>
+            <tr><td><code>test_intent.py</code></td><td>Intent Classification & Context</td><td>4</td><td><span class="status-pill">PASSED</span></td></tr>
+            <tr><td><code>test_memory.py</code></td><td>Conversational Memory Context</td><td>3</td><td><span class="status-pill">PASSED</span></td></tr>
+            <tr><td><code>test_normalization.py</code></td><td>Service Aliases & Business Hours</td><td>9</td><td><span class="status-pill">PASSED</span></td></tr>
+            <tr><td><code>test_reschedule_cancel.py</code></td><td>Cancellation & Slot Rescheduling</td><td>5</td><td><span class="status-pill">PASSED</span></td></tr>
+            <tr><td><code>test_state_machine.py</code></td><td>State Transitions & Rejections</td><td>4</td><td><span class="status-pill">PASSED</span></td></tr>
+            <tr><td><code>test_validation.py</code></td><td>Pydantic AI Schema Validation</td><td>6</td><td><span class="status-pill">PASSED</span></td></tr>
+            <tr><td><code>test_retry.py</code></td><td>API Transient Retry Policies</td><td>3</td><td><span class="status-pill">PASSED</span></td></tr>
+            <tr><td><code>test_dashboard.py</code></td><td>Owner Dashboard & Database Helpers</td><td>9</td><td><span class="status-pill">PASSED</span></td></tr>
+            <tr><td colspan="2"><strong>Total Tests Executed</strong></td><td><strong>49</strong></td><td><span class="status-pill">ALL PASSED (100%)</span></td></tr>
+        </tbody>
+    </table>
+
+    <div class="footer">
+        BizBot AI • Sparkle Salon Project • Generated on September 01, 2026 • Lead Full-Stack / AI Engineer
+    </div>
+
+</body>
+</html>

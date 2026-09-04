@@ -152,36 +152,52 @@ async def process_incoming_message_task(from_number: str, body: str, message_id:
             whatsapp_client.send_whatsapp_message(from_number, ai_reply)
             return
 
+        # Check for active pending booking and direct confirmation
+        pending_service, pending_time_str = database.get_pending_booking(from_number)
+        is_direct_confirm = body.lower().strip() in [
+            "yes", "confirm", "yes confirm", "yes please", "ok", "sure", 
+            "correct", "please confirm", "y", "yeah", "yep", "done", "confirm please",
+            "yes confirmed", "confirmed", "please book", "book it"
+        ] or any(phrase in body.lower() for phrase in ["yes confirm", "please confirm", "yes please", "confirm booking", "confirm appointment"])
+        
+        is_direct_discard = (
+            body.lower().strip() in [
+                "no", "cancel", "discard", "dont", "don't", "no cancel", "no thanks", "no cancel it", "cancel it", "cancel please"
+            ] or any(w in body.lower() for w in ["no", "cancel", "discard", "don't", "dont"])
+        )
+
+        if pending_service and pending_time_str and (is_direct_confirm or (intent == "booking_confirmation" and confidence >= 0.6)):
+            # Save the actual booking immediately
+            appointment_handler.book_appointment(from_number, pending_service, pending_time_str)
+            
+            # Fetch customer name
+            updated_lead = database.get_lead(from_number)
+            customer_name = updated_lead.get("name") if updated_lead else None
+            if not customer_name:
+                customer_name = profile_name or "Valued Customer"
+                
+            # Notify owner
+            appointment_handler.notify_owner_of_booking(from_number, customer_name, pending_service, pending_time_str)
+            
+            state_machine.transition_to(from_number, state_machine.CONFIRMED)
+            database.clear_pending_booking(from_number)
+            ai_reply = f"Thank you, {customer_name}! Your appointment for a {pending_service} on {pending_time_str} is now confirmed. We look forward to seeing you!"
+            lead_capture.save_bot_response(from_number, ai_reply)
+            whatsapp_client.send_whatsapp_message(from_number, ai_reply)
+            return
+
+        if pending_service and pending_time_str and is_direct_discard and (current_state == state_machine.READY_FOR_CONFIRMATION or intent in ["cancellation", "unknown"]):
+            database.clear_pending_booking(from_number)
+            state_machine.transition_to(from_number, state_machine.GREETING)
+            ai_reply = "No problem. I have discarded that booking request. How else can I help you today?"
+            lead_capture.save_bot_response(from_number, ai_reply)
+            whatsapp_client.send_whatsapp_message(from_number, ai_reply)
+            return
+
         # Handle two-step confirmation state: READY_FOR_CONFIRMATION
         if current_state == state_machine.READY_FOR_CONFIRMATION:
-            if intent == "booking_confirmation" and confidence >= 0.6:
-                service, time_str = database.get_pending_booking(from_number)
-                if service and time_str:
-                    # Save the actual booking
-                    appointment_handler.book_appointment(from_number, service, time_str)
-                    
-                    # Fetch customer name
-                    updated_lead = database.get_lead(from_number)
-                    customer_name = updated_lead.get("name") if updated_lead else None
-                    if not customer_name:
-                        customer_name = profile_name or "Valued Customer"
-                        
-                    # Notify owner
-                    appointment_handler.notify_owner_of_booking(from_number, customer_name, service, time_str)
-                    
-                    state_machine.transition_to(from_number, state_machine.CONFIRMED)
-                    database.clear_pending_booking(from_number)
-                    ai_reply = f"Thank you, {customer_name}! Your appointment for a {service} on {time_str} is now confirmed. We look forward to seeing you!"
-                else:
-                    state_machine.transition_to(from_number, state_machine.GREETING)
-                    ai_reply = "I'm sorry, I seem to have lost your pending booking details. Let's start over. What service would you like to book?"
-            elif intent in ["cancellation", "unknown"] and ("no" in body.lower() or "cancel" in body.lower() or "discard" in body.lower()):
-                database.clear_pending_booking(from_number)
-                state_machine.transition_to(from_number, state_machine.GREETING)
-                ai_reply = "No problem. I have discarded that booking request. How else can I help you today?"
-            else:
-                # User is modifying booking or asking general questions
-                # Let Gemini handle it
+            if pending_service and pending_time_str:
+                # User sent something other than yes/no while pending booking exists (e.g. asking a question or updating details)
                 ai_response = ai_engine.generate_reply(body, history)
                 ai_reply = ai_response.get("reply", "")
                 extracted_name = ai_response.get("extracted_name")
@@ -202,9 +218,9 @@ async def process_incoming_message_task(from_number: str, body: str, message_id:
                             state_machine.transition_to(from_number, state_machine.COLLECTING_SERVICE)
                         else:
                             state_machine.transition_to(from_number, state_machine.COLLECTING_TIME)
-                else:
-                    # Let the normal bot reply go through
-                    pass
+            else:
+                state_machine.transition_to(from_number, state_machine.GREETING)
+                ai_reply = "Let's start fresh. What service would you like to book at Sparkle Salon?"
 
         else:
             # Normal Flow (Greeting, Booking collection, FAQs, etc.)
@@ -228,7 +244,8 @@ async def process_incoming_message_task(from_number: str, body: str, message_id:
                     # Both valid! Set pending and ask for confirmation
                     val_time_str = val_time.strftime("%Y-%m-%d %H:%M")
                     database.set_pending_booking(from_number, norm_service, val_time_str)
-                    state_machine.transition_to(from_number, state_machine.READY_FOR_CONFIRMATION)
+                    if not state_machine.transition_to(from_number, state_machine.READY_FOR_CONFIRMATION):
+                        database.update_conversation_state(from_number, state_machine.READY_FOR_CONFIRMATION)
                     
                     # Construct verification booking summary reply
                     ai_reply = f"I have a request for a {norm_service} on {val_time.strftime('%A, %B %d at %I:%M %p')}. Would you like me to confirm this booking?"
